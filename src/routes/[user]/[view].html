@@ -52,10 +52,10 @@
 
 
 <script context="module">
-	export function preload({ params }) {
+		import * as api from '../_api.js';
+
+	export function preload({ params }, { user }) {
 		const username = params.user.slice(1);
-		// replace store
-		const { user } = this.store.get();
 
 		return api.get(`profiles/${username}`, user && user.token).then(({ profile }) => {
 			return { profile, favorites: params.view === 'favorites' };
@@ -64,27 +64,28 @@
 </script>
 
 <script>
+	import { stores } from '@sapper/app';
 	import ArticleList from '../_components/ArticleList/index.html';
-	import * as api from '../_api.js';
 
-	export let profile, favourites;
+	export let profile, favorites;
 		
-	$: isUser= $user && (profile.username === $user.username)
+	const { session } = stores();
+	$: isUser = session.$user && (profile.username === $session.user.username)
 	
 	function toggleFollowing() {
 
 		const promise = profile.following ?
-			api.del(`profiles/${profile.username}/follow`, $user && $user.token) :
-			api.post(`profiles/${profile.username}/follow`, null, $user && $user.token);
+			api.del(`profiles/${profile.username}/follow`, $session.user && $session.user.token) :
+			api.post(`profiles/${profile.username}/follow`, null, $session.user && $session.user.token);
 
 		promise.then(response => {
+			console.log(response)
 			profile = response.profile;
 			favourites = response.favourites;
 		});
 
 		// optimistic UI
 		profile.following = !profile.following;
-		//this.set({ profile });
 	}
 	
 </script>
