@@ -2,7 +2,9 @@
 	<title>Conduit</title>
 </svelte:head>
 
-<div class="home-page">
+<Index />
+
+<!-- <div class="home-page">
 
 	<div class="banner">
 		<div class="container">
@@ -23,30 +25,25 @@
 			</div>
 		</div>
 	</div>
-</div>
+</div> -->
 
 <script>
-	import { onMount } from 'svelte'; 
-	// import { stores } from '@sapper/app';
-	import MainView from './_components/MainView/index.html';
-	import Tags from './_components/Tags.html';
-	import * as api from './_api.js';
-	// import { userSession } from '../store.js';
+	import Index from './_Index.html';
+	// import { onMount } from 'svelte'; 
+	// import MainView from './_components/MainView/index.html';
+	// import Tags from './_components/Tags.html';
+	// import * as api from './_api.js';
 
-	// const { session } = stores();
-	// userSession.set(session);//
+	// let tab, tag, tags;
 
-	// $: console.log('session', $session)
-	let tab, tag, tags;
+	// function setTags({ detail }) {
+	// 	tag = detail.tag; 
+	// 	tab = "tag";
+	// }
 
-	function setTags({ detail }) {
-		tag = detail.tag; 
-		tab = "tag";
-	}
-
-	onMount(() => {
-		api.get('tags').then((response) => {
-			tags = response.tags
-		});
-	})
+	// onMount(() => {
+	// 	api.get('tags').then((response) => {
+	// 		tags = response.tags
+	// 	});
+	// })
 </script>
